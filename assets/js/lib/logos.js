@@ -453,6 +453,13 @@ const KNOWN = {
   'Genpact': 'genpact.com',
   'MKS Inc.': 'mks.com',
   'Powertrace Technologies': 'powertrace.in',
+  'Nation with Namo': 'nationwithnamo.com',
+  'Kuku Technologies Ltd': 'kukufm.com',
+  'Wakefit': 'wakefit.co',
+  'Aionos.ai': 'aionos.ai',
+  'Denso International': 'denso.com',
+  'MamaEarth': 'mamaearth.in',
+  'Usha International': 'usha.com',
 };
 
 const DOMAINS = new Map(Object.entries(KNOWN).map(([name, domain]) => [companyKey(name), domain]));
