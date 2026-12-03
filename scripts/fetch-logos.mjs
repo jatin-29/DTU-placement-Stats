@@ -29,7 +29,7 @@ const root = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const DAY = 86400000;
 const MIN_SIZE = 32;
 // Bump when the sources change, so earlier misses are retried straight away.
-const SOURCES_VERSION = 6;
+const SOURCES_VERSION = 7;
 // A logo at least this big is good enough; smaller ones are retried for a better one.
 const GOOD_SIZE = 96;
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
@@ -214,9 +214,27 @@ const WIKIPEDIA = {
 };
 const WIKI_UA = 'DTU-placement-stats logo bundler (https://github.com/jatin-29/DTU-placement-Stats)';
 
+// The file named in the article infobox's "logo" field, as a 256px image.
+async function infoboxLogo(title) {
+  try {
+    const api = `https://en.wikipedia.org/w/api.php?action=parse&format=json&redirects=1&prop=wikitext&section=0&page=${encodeURIComponent(title.replace(/ /g, '_'))}`;
+    const res = await get(api, 15000, WIKI_UA);
+    if (!res.ok) return null;
+    const text = (await res.json()).parse?.wikitext?.['*'] || '';
+    const m = text.match(/\|\s*logo\s*=\s*(?:\[\[)?(?:File:|Image:)?([^|\]\n{}]+?\.(?:svg|png))/i);
+    if (!m) return null;
+    const file = m[1].trim().replace(/ /g, '_');
+    return await tryFetch(`https://en.wikipedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=256`, WIKI_UA, GOOD_SIZE);
+  } catch {
+    return null;
+  }
+}
+
 async function wikipediaLogo(domain) {
   const title = WIKIPEDIA[domain];
   if (!title) return null;
+  const fromInfobox = await infoboxLogo(title);
+  if (fromInfobox) return fromInfobox;
   try {
     const res = await get(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, '_'))}`, 15000, WIKI_UA);
     if (!res.ok) return null;
