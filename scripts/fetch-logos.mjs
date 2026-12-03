@@ -29,7 +29,7 @@ const root = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const DAY = 86400000;
 const MIN_SIZE = 32;
 // Bump when the sources change, so earlier misses are retried straight away.
-const SOURCES_VERSION = 7;
+const SOURCES_VERSION = 8;
 // A logo at least this big is good enough; smaller ones are retried for a better one.
 const GOOD_SIZE = 96;
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
@@ -214,17 +214,23 @@ const WIKIPEDIA = {
 };
 const WIKI_UA = 'DTU-placement-stats logo bundler (https://github.com/jatin-29/DTU-placement-Stats)';
 
-// The file named in the article infobox's "logo" field, as a 256px image.
+// The first logo-like file in the article's infobox (an SVG, or a file named
+// "...logo..."), as a 256px image.
 async function infoboxLogo(title) {
   try {
-    const api = `https://en.wikipedia.org/w/api.php?action=parse&format=json&redirects=1&prop=wikitext&section=0&page=${encodeURIComponent(title.replace(/ /g, '_'))}`;
-    const res = await get(api, 15000, WIKI_UA);
+    const res = await get(`https://en.wikipedia.org/api/rest_v1/page/html/${encodeURIComponent(title.replace(/ /g, '_'))}`, 15000, WIKI_UA);
     if (!res.ok) return null;
-    const text = (await res.json()).parse?.wikitext?.['*'] || '';
-    const m = text.match(/\|\s*logo\s*=\s*(?:\[\[)?(?:File:|Image:)?([^|\]\n{}]+?\.(?:svg|png))/i);
-    if (!m) return null;
-    const file = m[1].trim().replace(/ /g, '_');
-    return await tryFetch(`https://en.wikipedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=256`, WIKI_UA, GOOD_SIZE);
+    const html = await res.text();
+    const at = html.search(/class="[^"]*\binfobox\b/);
+    if (at < 0) return null;
+    const files = [...html.slice(at, at + 30000).matchAll(/resource="\.\/File:([^"]+)"/g)].map((m) => decodeURIComponent(m[1]));
+    const file = files.find((f) => /\.svg$/i.test(f) || /logo/i.test(f))?.replace(/&amp;/g, '&');
+    if (!file) return null;
+    // Wordmarks come back wide and short (e.g. 330x43); rate them by their width.
+    const hit = await tryFetch(`https://en.wikipedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=330`, WIKI_UA, 16);
+    const [width, height] = hit?.ext === 'png' ? [hit.buf.readUInt32BE(16), hit.buf.readUInt32BE(20)] : [0, 1];
+    // A long thin wordmark is unreadable in a square tile; leave those out.
+    return width >= 200 && width / height <= 4 ? { ...hit, size: width } : null;
   } catch {
     return null;
   }
@@ -265,12 +271,12 @@ const SOURCES = [
 
 // Sources that can give a large logo, asked first with a high bar.
 const BIG_SOURCES = [
-  (d) => wikipediaLogo(d),
   (d) => siteIcons(d, GOOD_SIZE),
   (d) => tryFetch(`https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://${d}&size=256`, undefined, GOOD_SIZE),
   (d) => tryFetch(`https://unavatar.io/${d}?fallback=false`, undefined, GOOD_SIZE),
   (d) => tryFetch(`https://logo.clearbit.com/${d}?size=256`, undefined, GOOD_SIZE),
   (d) => tryFetch(`https://icon.horse/icon/${d}`, undefined, GOOD_SIZE),
+  (d) => wikipediaLogo(d),
 ];
 
 async function fetchLogo(domain) {

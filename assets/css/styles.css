@@ -1259,6 +1259,9 @@ td a:not(.company-link) {
   opacity: 0;
   transition: opacity 0.2s;
 }
+.logo.is-light {
+  background: #1b1714;
+}
 .logo.is-lowres img {
   inset: 25%;
   width: 50%;

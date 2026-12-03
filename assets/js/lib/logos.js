@@ -528,6 +528,37 @@ export function logoHtml(company, size = 'md') {
   return `<span class="logo logo-${size}" ${hue} aria-hidden="true">${mono}<img src="${escapeHtml(srcs[0])}" data-fallbacks="${escapeHtml(rest)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>`;
 }
 
+// True when every visible pixel of the image is near-white (a logo made
+// for dark backgrounds). Bundled logos are same-origin, so they can be read.
+const lightCache = new Map();
+function isLightOnly(img) {
+  const key = img.currentSrc;
+  if (lightCache.has(key)) return lightCache.get(key);
+  let light = false;
+  try {
+    const n = 24;
+    const c = document.createElement('canvas');
+    c.width = n;
+    c.height = n;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(img, 0, 0, n, n);
+    const px = g.getImageData(0, 0, n, n).data;
+    let seen = 0;
+    let dark = 0;
+    for (let i = 0; i < px.length; i += 4) {
+      if (px[i + 3] < 64) continue;
+      seen++;
+      if (0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2] < 215) dark++;
+    }
+    // Mostly transparent with only light ink, e.g. a white mark.
+    light = seen > 0 && seen < n * n * 0.9 && dark / seen < 0.04;
+  } catch {
+    /* unreadable: leave as is */
+  }
+  lightCache.set(key, light);
+  return light;
+}
+
 // One delegated handler for every logo image on the page.
 export function installLogoFallbacks(root = document) {
   root.addEventListener(
@@ -563,6 +594,8 @@ export function installLogoFallbacks(root = document) {
       logo.classList.add('is-loaded');
       // A small bitmap is drawn smaller so it stays sharp.
       if (!svg && img.naturalWidth && img.naturalWidth < 32) logo.classList.add('is-lowres');
+      // A white logo would vanish on the white tile: give it a dark one.
+      if (bundled && isLightOnly(img)) logo.classList.add('is-light');
     },
     true,
   );
