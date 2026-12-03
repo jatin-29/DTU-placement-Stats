@@ -460,6 +460,9 @@ const KNOWN = {
   'Denso International': 'denso.com',
   'MamaEarth': 'mamaearth.in',
   'Usha International': 'usha.com',
+  'Engineers India Limited (PSU)': 'engineersindia.com',
+  'Open Network for Digital Commerce (ONDC)': 'ondc.org',
+  'Anand Group': 'anandgroupindia.com',
 };
 
 const DOMAINS = new Map(Object.entries(KNOWN).map(([name, domain]) => [companyKey(name), domain]));
