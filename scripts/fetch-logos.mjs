@@ -29,7 +29,9 @@ const root = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const DAY = 86400000;
 const MIN_SIZE = 32;
 // Bump when the sources change, so earlier misses are retried straight away.
-const SOURCES_VERSION = 5;
+const SOURCES_VERSION = 6;
+// A logo at least this big is good enough; smaller ones are retried for a better one.
+const GOOD_SIZE = 96;
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
 
 // ---------- which domains ----------
@@ -104,7 +106,7 @@ async function tryFetch(url, ua, minSize = MIN_SIZE) {
 
 // Icons a site declares itself: <link rel="apple-touch-icon" / "icon"> and the
 // web-app manifest's icons, largest first.
-async function siteIcons(domain) {
+async function siteIcons(domain, minSize = MIN_SIZE) {
   for (const origin of [`https://${domain}/`, `https://www.${domain}/`]) {
     let html;
     let base;
@@ -148,7 +150,7 @@ async function siteIcons(domain) {
       } catch {
         continue;
       }
-      const hit = await tryFetch(url);
+      const hit = await tryFetch(url, undefined, minSize);
       if (hit) return hit;
     }
   }
@@ -174,6 +176,41 @@ const WIKIPEDIA = {
   'tataadvancedsystems.com': 'Tata Advanced Systems',
   'axtria.com': 'Axtria',
   'joveo.com': 'Joveo',
+  'oracle.com': 'Oracle Corporation',
+  'qualcomm.com': 'Qualcomm',
+  'salesforce.com': 'Salesforce',
+  'autodesk.com': 'Autodesk',
+  'gartner.com': 'Gartner',
+  'macquarie.com': 'Macquarie Group',
+  'paytm.com': 'Paytm',
+  'groww.in': 'Groww',
+  'meesho.com': 'Meesho',
+  'signify.com': 'Signify N.V.',
+  'ey.com': 'EY (company)',
+  'yum.com': 'Yum! Brands',
+  'renesas.com': 'Renesas Electronics',
+  'se.com': 'Schneider Electric',
+  'denso.com': 'Denso',
+  'carrier.com': 'Carrier Global',
+  'heromotocorp.com': 'Hero MotoCorp',
+  'escortskubota.com': 'Escorts Kubota',
+  'zs.com': 'ZS Associates',
+  'bajajfinserv.in': 'Bajaj Finserv',
+  'tataaig.com': 'Tata AIG',
+  'orange-business.com': 'Orange Business',
+  'pinelabs.com': 'Pine Labs',
+  'chaayos.com': 'Chaayos',
+  'campusshoes.com': 'Campus Activewear',
+  'honasa.in': 'Honasa Consumer',
+  'nucleussoftware.com': 'Nucleus Software Exports',
+  'fractal.ai': 'Fractal Analytics',
+  'careinsurance.com': 'Care Health Insurance',
+  'navi.com': 'Navi Technologies',
+  'pcblltd.com': 'PCBL Chemical',
+  'statconenergiaa.com': 'Statcon Energiaa',
+  'tothenew.com': 'To The New',
+  'emb.global': 'Expand My Business',
+  'trehaniris.com': 'Trehan Iris',
 };
 const WIKI_UA = 'DTU-placement-stats logo bundler (https://github.com/jatin-29/DTU-placement-Stats)';
 
@@ -208,8 +245,18 @@ const SOURCES = [
   (d) => tryFetch(`https://www.${d}/apple-touch-icon.png`),
 ];
 
+// Sources that can give a large logo, asked first with a high bar.
+const BIG_SOURCES = [
+  (d) => wikipediaLogo(d),
+  (d) => siteIcons(d, GOOD_SIZE),
+  (d) => tryFetch(`https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://${d}&size=256`, undefined, GOOD_SIZE),
+  (d) => tryFetch(`https://unavatar.io/${d}?fallback=false`, undefined, GOOD_SIZE),
+  (d) => tryFetch(`https://logo.clearbit.com/${d}?size=256`, undefined, GOOD_SIZE),
+  (d) => tryFetch(`https://icon.horse/icon/${d}`, undefined, GOOD_SIZE),
+];
+
 async function fetchLogo(domain) {
-  for (const src of SOURCES) {
+  for (const src of [...BIG_SOURCES, ...SOURCES]) {
     const hit = await src(domain);
     if (hit) return hit;
   }
@@ -239,7 +286,7 @@ const now = Date.now();
 const todo = [...domains].filter((d) => {
   const e = index[d];
   if (!e) return true;
-  if (!e.file && e.v !== SOURCES_VERSION) return true;
+  if (e.v !== SOURCES_VERSION && (!e.file || (e.size || 0) < GOOD_SIZE)) return true;
   return now - e.at > (e.file ? 30 : 2) * DAY;
 });
 console.log(`${domains.size} domains; ${todo.length} to fetch, ${domains.size - todo.length} from cache`);
@@ -249,10 +296,14 @@ async function worker() {
   while (next < todo.length) {
     const d = todo[next++];
     const hit = await fetchLogo(d);
-    if (hit) {
+    const old = index[d];
+    // Keep an earlier logo when the new search only finds a smaller one.
+    if (old?.file && (!hit || hit.size < (old.size || 0)) && existsSync(join(cacheDir, old.file))) {
+      index[d] = { ...old, at: now, v: SOURCES_VERSION };
+    } else if (hit) {
       const file = `${d}.${hit.ext}`;
       await writeFile(join(cacheDir, file), hit.buf);
-      index[d] = { file, size: hit.size, at: now };
+      index[d] = { file, size: hit.size, at: now, v: SOURCES_VERSION };
     } else {
       index[d] = { file: null, at: now, v: SOURCES_VERSION };
     }
