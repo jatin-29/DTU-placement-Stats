@@ -463,6 +463,14 @@ const KNOWN = {
   'Engineers India Limited (PSU)': 'engineersindia.com',
   'Open Network for Digital Commerce (ONDC)': 'ondc.org',
   'Anand Group': 'anandgroupindia.com',
+  'Park+': 'parkplus.io',
+  'Atul Ltd': 'atul.co.in',
+  'InterviewBit Varsity': 'interviewbit.com',
+  'Digit Insurance': 'godigit.com',
+  'HT Digital Streams': 'hindustantimes.com',
+  'Novus Hitech': 'novushitech.com',
+  'Energy Infratech': 'energyinfratech.com',
+  'GAIL': 'gailonline.com',
 };
 
 const DOMAINS = new Map(Object.entries(KNOWN).map(([name, domain]) => [companyKey(name), domain]));
