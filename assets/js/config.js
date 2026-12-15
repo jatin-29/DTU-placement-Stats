@@ -3,6 +3,7 @@
 // Shared fields of a batch of reported selections.
 const SAMSUNG_EA = { company: 'Samsung E&A', offer: 'FTE', ctc: 8.5, base: 8.3, cat: 'Core' };
 const NRI = { company: 'Nomura Research Institute (NRI)', role: 'Associate Consultant', offer: '6M + FTE', ctc: 17.7, stipend: 50, cat: 'Non Tech' };
+const CARRIER = { company: 'Carrier', ctc: 10, base: 9, cat: 'Core' };
 const SIEMENS = { company: 'Siemens', offer: '6M + PPO', stipend: 45, ctc: 14, base: 14, cat: 'Tech' };
 const SCALER_AI = { company: 'Scaler AI Labs', role: 'Software Engineer Intern', offer: '6M + PPO', ctc: 40, stipend: 75, cat: 'Tech' };
 
@@ -73,6 +74,16 @@ export const CONFIG = {
         { roll: '23/ME/067', name: 'Arpit Kumar', cgpa: 8.936, branch: 'ME', ...NRI },
         // Bloomberg FTE selection, announced 24 Nov 2026.
         { roll: '23/MC/038', name: 'Avni Dhir', cgpa: 8.722, branch: 'MC', company: 'Bloomberg', role: 'Data Management Professional', offer: 'FTE', ctc: 22, cat: 'Tech' },
+        // Carrier selections, announced 15 Dec 2026: CTC 9 LPA base + 1 L; interns 30K/month.
+        { roll: '23/ME/273', name: 'Tanishq Upadhyay', cgpa: 7.598, branch: 'ME', role: 'Engineering Intern', offer: '6M + PPO', stipend: 30, ...CARRIER },
+        { roll: '23/AE/035', name: 'Khalid Mahmood', cgpa: 8.557, branch: 'AE', role: 'Engineering Intern', offer: '6M + PPO', stipend: 30, ...CARRIER },
+        { roll: '23/ME/215', name: 'Ravi Vijay Thakur', cgpa: 8.012, branch: 'ME', role: 'Engineering Intern', offer: '6M + PPO', stipend: 30, ...CARRIER },
+        { roll: '23/ME/094', name: 'Daksh', cgpa: 8.324, branch: 'ME', role: 'Engineering Intern', offer: '6M + PPO', stipend: 30, ...CARRIER },
+        { roll: '23/EE/328', name: 'Piyush Antil', cgpa: 8.458, branch: 'EE', role: 'Engineering Intern', offer: '6M + PPO', stipend: 30, ...CARRIER },
+        { roll: '23/EE/248', name: 'Siddharth Jain', cgpa: 7.229, branch: 'EE', role: 'Sales & Aftermarket GET', offer: 'FTE', ...CARRIER },
+        { roll: '23/AE/125', name: 'Shamim Ashraf', cgpa: 7.831, branch: 'AE', role: 'Sales & Aftermarket GET', offer: 'FTE', ...CARRIER },
+        { roll: '23/ME/023', name: 'Aditi Ajay Kumar', cgpa: 7.599, branch: 'ME', role: 'Sales & Aftermarket GET', offer: 'FTE', ...CARRIER },
+        { roll: '23/ME/299', name: 'Yuvraj Singh', cgpa: 7.858, branch: 'ME', role: 'Sales & Aftermarket GET', offer: 'FTE', ...CARRIER },
       ],
       // Batch size per branch and per CGPA band (from the sheet's Analytics tab).
       branchStrength: {
