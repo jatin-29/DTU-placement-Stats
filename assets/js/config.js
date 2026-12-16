@@ -3,6 +3,7 @@
 // Shared fields of a batch of reported selections.
 const SAMSUNG_EA = { company: 'Samsung E&A', offer: 'FTE', ctc: 8.5, base: 8.3, cat: 'Core' };
 const NRI = { company: 'Nomura Research Institute (NRI)', role: 'Associate Consultant', offer: '6M + FTE', ctc: 17.7, stipend: 50, cat: 'Non Tech' };
+const AIONOS = { company: 'Aionos.ai', role: 'Enterprise Sales and Pre Sales Architect', offer: '6M + PPO', stipend: 15, ctc: 12, cat: 'Non Tech' };
 const CARRIER = { company: 'Carrier', ctc: 10, base: 9, cat: 'Core' };
 const SIEMENS = { company: 'Siemens', offer: '6M + PPO', stipend: 45, ctc: 14, base: 14, cat: 'Tech' };
 const SCALER_AI = { company: 'Scaler AI Labs', role: 'Software Engineer Intern', offer: '6M + PPO', ctc: 40, stipend: 75, cat: 'Tech' };
@@ -84,6 +85,11 @@ export const CONFIG = {
         { roll: '23/AE/125', name: 'Shamim Ashraf', cgpa: 7.831, branch: 'AE', role: 'Sales & Aftermarket GET', offer: 'FTE', ...CARRIER },
         { roll: '23/ME/023', name: 'Aditi Ajay Kumar', cgpa: 7.599, branch: 'ME', role: 'Sales & Aftermarket GET', offer: 'FTE', ...CARRIER },
         { roll: '23/ME/299', name: 'Yuvraj Singh', cgpa: 7.858, branch: 'ME', role: 'Sales & Aftermarket GET', offer: 'FTE', ...CARRIER },
+        // Aionos.ai 6M + PPO selections, announced 16 Dec 2026 (12 LPA on PPO).
+        { roll: '23/EC/136', name: 'Navyam Gupta', cgpa: 6.678, branch: 'EC', ...AIONOS },
+        { roll: '23/AE/050', name: 'Priyanshu Sarraf', cgpa: 7.523, branch: 'AE', ...AIONOS },
+        { roll: '23/CS/492', name: 'Oorjit Sharma', cgpa: 7.914, branch: 'CS', ...AIONOS },
+        { roll: '23/CE/181', name: 'Divyansh Trivedi', cgpa: 7.302, branch: 'CE', ...AIONOS },
       ],
       // Batch size per branch and per CGPA band (from the sheet's Analytics tab).
       branchStrength: {
