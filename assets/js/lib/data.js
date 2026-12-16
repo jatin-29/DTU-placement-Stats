@@ -4,6 +4,7 @@
 import { CONFIG } from '../config.js';
 import { fetchSheetTab } from './gviz.js';
 import { buildModel, slugify } from './stats.js';
+import { mergeExtra } from './match.js';
 import { addReported, applyOverrides, archiveCompanyRows, companyKey, companyRowsFromRows, finalizeOffer, offersFromRows } from './normalize.js';
 
 async function fetchJson(url) {
@@ -31,36 +32,49 @@ export async function loadArchive(id) {
   });
 }
 
-function modelFromTabs(season, tabs, meta) {
+// Selections from the second source (refreshed on every deploy); [] if missing.
+async function loadExtra(season) {
+  if (!season.extra) return [];
+  try {
+    return (await fetchJson(season.extra)).offers || [];
+  } catch {
+    return [];
+  }
+}
+
+function modelFromTabs(season, tabs, meta, extra = []) {
   const students = tabs[season.tabs.students] || [];
   const companies = tabs[season.tabs.companies] || [];
-  const offers = applyOverrides(addReported(offersFromRows(students), season.reported), season.overrides);
+  const companyNames = companyRowsFromRows(companies).map((r) => r.company);
+  const offers = applyOverrides(mergeExtra(addReported(offersFromRows(students), season.reported), extra, companyNames), season.overrides);
   // Drives reported finished with no selections, while the sheet still has them blank.
   const closed = new Set((season.closedNoSelection || []).map(companyKey));
   const rows = companyRowsFromRows(companies).map((r) => (r.count === null && closed.has(r.companyKey) ? { ...r, count: 0 } : r));
   return buildModel(season, offers, rows, {
     ...meta,
-    fingerprint: fingerprint([students, companies]),
+    fingerprint: fingerprint([students, companies, extra.length]),
   });
 }
 
 export async function loadSnapshot(id) {
   const season = CONFIG.seasons[id];
-  const snap = await fetchJson(season.snapshot);
-  return modelFromTabs(season, snap.tabs, { source: 'snapshot', fetchedAt: new Date(snap.fetchedAt) });
+  const [snap, extra] = await Promise.all([fetchJson(season.snapshot), loadExtra(season)]);
+  return modelFromTabs(season, snap.tabs, { source: 'snapshot', fetchedAt: new Date(snap.fetchedAt) }, extra);
 }
 
 export async function loadLive(id) {
   const season = CONFIG.seasons[id];
-  const [students, companies] = await Promise.all([
+  const [students, companies, extra] = await Promise.all([
     fetchSheetTab(season.sheetId, season.tabs.students),
     fetchSheetTab(season.sheetId, season.tabs.companies).catch(() => []),
+    loadExtra(season),
   ]);
   if (!students.length) throw new Error('No data came back');
   return modelFromTabs(
     season,
     { [season.tabs.students]: students, [season.tabs.companies]: companies },
     { source: 'live', fetchedAt: new Date() },
+    extra,
   );
 }
 

@@ -2,7 +2,7 @@
 // so one recruiter can appear as "ICICI Bank Ltd" one year and "ICICI Bank"
 // the next, or under a new brand ("Zomato" -> "Eternal").
 
-import { companyKey } from './normalize.js';
+import { companyKey, finalizeOffer } from './normalize.js';
 
 // Different spellings of one employer that the rules below can't link.
 // Each group was checked against both seasons' roles and packages.
@@ -193,4 +193,61 @@ export function sideStats(companies, { live = false } = {}) {
     offerTypes: [...new Set([...roles.map((r) => r.offer), ...offers.map((o) => o.offer)].filter(Boolean))],
     roleNames: [...new Set([...roles.map((r) => r.role), ...offers.map((o) => o.role)].filter(Boolean))],
   };
+}
+
+// ---------- a second source of selections ----------
+
+// Words that say nothing about which company it is.
+const GENERIC = new Set(['the', 'and', 'india', 'group', 'labs', 'lab', 'ai', 'technologies', 'technology', 'tech', 'solutions', 'services', 'limited', 'private', 'ltd', 'pvt', 'inc', 'llp', 'co', 'company', 'global', 'digital', 'systems', 'software', 'consulting', 'analytics', 'securities', 'international']);
+const words = (name) => String(name).toLowerCase().replace(/&/g, ' and ').split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !GENERIC.has(w));
+
+// Loose test for two spellings of one employer ("HCLTech" / "HCL",
+// "OYO (PRISM)" / "PRISM (OYO)", "EXL" / "EXL Digital").
+// Strict: the same name up to spelling, legal suffixes or word order.
+function sameCompanyStrict(a, b) {
+  const ka = companyKey(a);
+  const kb = companyKey(b);
+  if (isApart(ka, kb)) return false;
+  if (ka === kb || (groupOf.get(ka) || []).includes(kb) || looseKey(a) === looseKey(b)) return true;
+  const wa = words(a).sort().join(' ');
+  return wa !== '' && wa === words(b).sort().join(' ');
+}
+
+export function sameCompanyName(a, b) {
+  const ka = companyKey(a);
+  const kb = companyKey(b);
+  if (ka === kb || (groupOf.get(ka) || []).includes(kb)) return true;
+  if (isApart(ka, kb)) return false;
+  const la = looseKey(a);
+  const lb = looseKey(b);
+  if (la === lb) return true;
+  if (la.length >= 3 && lb.length >= 3 && (la.startsWith(lb) || lb.startsWith(la))) return true;
+  const wb = new Set(words(b));
+  return words(a).some((w) => wb.has(w));
+}
+
+// Adds selections from another list that the sheet does not have yet. A
+// selection is skipped when the same student already has an offer from a
+// company with a matching name; a new one takes the sheet's spelling of the
+// company when the sheet lists it, so it joins the same company card.
+export function mergeExtra(offers, extra, knownCompanies = []) {
+  if (!extra.length) return offers;
+  const byStudent = new Map();
+  for (const o of offers) {
+    if (!byStudent.has(o.studentKey)) byStudent.set(o.studentKey, []);
+    byStudent.get(o.studentKey).push(o.company);
+  }
+  const names = [...new Set([...knownCompanies, ...offers.map((o) => o.company)])];
+  const added = [];
+  for (const raw of extra) {
+    const o = finalizeOffer(raw);
+    const have = byStudent.get(o.studentKey) || [];
+    if (have.some((c) => sameCompanyName(c, o.company))) continue;
+    const known = names.find((n) => sameCompanyStrict(n, o.company));
+    const merged = known && known !== o.company ? finalizeOffer({ ...raw, company: known }) : o;
+    added.push(merged);
+    if (!byStudent.has(o.studentKey)) byStudent.set(o.studentKey, []);
+    byStudent.get(o.studentKey).push(merged.company);
+  }
+  return added.length ? [...offers, ...added] : offers;
 }

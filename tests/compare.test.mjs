@@ -107,3 +107,22 @@ test('side numbers: offers, packages, cut-offs, status', () => {
   assert.equal(e.count, 2);
   assert.deepEqual(e.branches, { CS: 1, IT: 1 });
 });
+
+test('a second source adds only selections the sheet is missing', async () => {
+  const { mergeExtra, sameCompanyName } = await import('../assets/js/lib/match.js');
+  for (const [a, b] of [['HCLTech', 'HCL'], ['OYO (PRISM)', 'PRISM (OYO)'], ['EXL', 'EXL Digital'], ['QuadEye Securities', 'QuadEye securities']]) {
+    assert.ok(sameCompanyName(a, b), `${a} = ${b}`);
+  }
+  assert.ok(!sameCompanyName('Google', 'Microsoft'));
+  const sheet = offersFromRows([
+    { 'Roll No.': '23/CS/1', Name: 'A', Company: 'HCL', Branch: 'CS' },
+    { 'Roll No.': '23/CS/2', Name: 'B', Company: 'Wakefit', Branch: 'CS' },
+  ]);
+  const extra = [
+    { roll: '23/CS/1', name: 'A', company: 'HCLTech', branch: 'CS' }, // same offer, other spelling
+    { roll: '23/CS/3', name: 'C', company: 'WAKEFIT', branch: 'CS', ctc: 14 }, // missing from the sheet
+    { roll: '23/CS/1', name: 'A', company: 'Google', branch: 'CS' }, // a second, different offer
+  ];
+  const merged = mergeExtra(sheet, extra, ['Wakefit']);
+  assert.deepEqual(merged.slice(2).map((o) => `${o.studentKey} ${o.company}`), ['23/CS/3 Wakefit', '23/CS/1 Google']);
+});

@@ -29,6 +29,9 @@ export const CONFIG = {
       tabs: { students: 'Students', companies: 'Companies' },
       // Written by scripts/fetch-sheet.mjs on every deploy; used when the live read fails.
       snapshot: 'data/2027.json',
+      // Selections from a second tracker, refreshed on every deploy; any the
+      // sheet does not have yet are merged in (see mergeExtra in lib/match.js).
+      extra: 'data/2027-extra.json',
       // Corrections applied on top of the live data, matched by roll number.
       // They win over whatever the sheet says, on every refresh.
       overrides: [
