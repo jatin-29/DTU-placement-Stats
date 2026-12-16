@@ -90,6 +90,9 @@ export const CONFIG = {
         { roll: '23/AE/050', name: 'Priyanshu Sarraf', cgpa: 7.523, branch: 'AE', ...AIONOS },
         { roll: '23/CS/492', name: 'Oorjit Sharma', cgpa: 7.914, branch: 'CS', ...AIONOS },
         { roll: '23/CE/181', name: 'Divyansh Trivedi', cgpa: 7.302, branch: 'CE', ...AIONOS },
+        // Quadeye 6M + PPO selections, announced 16 Dec 2026 (PPO CTC not announced).
+        { roll: '23/IT/062', name: 'Harsh Jain', cgpa: 9.447, branch: 'IT', company: 'QuadEye securities', role: 'Operations Engineer', offer: '6M + PPO', stipend: 150, cat: 'Tech' },
+        { roll: '23/CS/338', name: 'Rishabh Jha', cgpa: 9.349, branch: 'CS', company: 'QuadEye securities', role: 'Operations Engineer', offer: '6M + PPO', stipend: 150, cat: 'Tech' },
       ],
       // Batch size per branch and per CGPA band (from the sheet's Analytics tab).
       branchStrength: {
