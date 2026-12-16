@@ -12,7 +12,9 @@ export function openingsFor(model, company) {
   if (model.openings) {
     const names = new Set([company.name, ...company.roles.map((r) => r.drive || r.company), ...company.offers.map((o) => o.company)].filter(Boolean));
     const drives = model.openings.filter((d) => [...names].some((n) => sameCompanyStrict(n, d.company)));
-    return dedupe(drives.flatMap((d) => d.roles.filter((r) => r.all || r.branches.length)));
+    // A hand-recorded list replaces the tracker's for that company.
+    const manual = drives.filter((d) => d.manual);
+    return dedupe((manual.length ? manual : drives).flatMap((d) => d.roles.filter((r) => r.all || r.branches.length)));
   }
   return dedupe(
     company.roles

@@ -64,7 +64,9 @@ function modelFromTabs(season, tabs, meta, extra = [], openings = null) {
     ...meta,
     fingerprint: fingerprint([students, companies, extra.length, openings?.length]),
   });
-  model.openings = openings;
+  // Branch lists recorded by hand (config.js) come first and win.
+  const manual = season.openingsManual || [];
+  model.openings = (openings || manual.length) ? [...manual, ...(openings || [])] : null;
   return model;
 }
 

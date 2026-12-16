@@ -30,6 +30,16 @@ const SAME_EMPLOYER = [
   ['Siemens Energy India Limited (SEIL)', 'SEIL (Siemens Energy India Limited)'],
   ['EXL Analytics', 'EXL Service'],
   ['Everest', 'Everest Group'],
+  // Spellings used by the second tracker for 2027 drives.
+  ['BCN (Bain)', 'Bain Capability Network (BCN)'],
+  ['Trusave Fintech (Bachatt)', 'Bachatt'],
+  ['Trinity Life Sciences', 'Trinity Life Science'],
+  ['ArcelorMittal GBT', 'ArcelorMittal'],
+  ['Kuku Technologies Ltd', 'KukuFM'],
+  ['IndiGo', 'InterGlobe Aviation Limited (IndiGo)'],
+  ['Siemens Energy India Limited (SEIL)', 'Siemens Energy Ind Ltd.(SEIL)'],
+  ['Open Network for Digital Commerce (ONDC)', 'Open Networks Digital Commerce'],
+  ['Hyundai India Insurance', 'Hyundai India Insurance Broking'],
 ];
 
 // Names that collide but belong to different employers (or hires that were
