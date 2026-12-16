@@ -32,6 +32,8 @@ export const CONFIG = {
       // Selections from a second tracker, refreshed on every deploy; any the
       // sheet does not have yet are merged in (see mergeExtra in lib/match.js).
       extra: 'data/2027-extra.json',
+      // Eligible branches per drive from the same tracker, shown on company pages.
+      openings: 'data/2027-branches.json',
       // Corrections applied on top of the live data, matched by roll number.
       // They win over whatever the sheet says, on every refresh.
       overrides: [

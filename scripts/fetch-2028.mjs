@@ -14,6 +14,36 @@ import { fileURLToPath } from 'node:url';
 const SOURCE = 'https://app.rankify-dtu.workers.dev/placement';
 const OUT = fileURLToPath(new URL('../data/2028.json', import.meta.url));
 const OUT_2027 = fileURLToPath(new URL('../data/2027-extra.json', import.meta.url));
+const OUT_OPEN = fileURLToPath(new URL('../data/2027-branches.json', import.meta.url));
+
+// B.Tech codes as the 2K23 batch writes them; anything else is another programme.
+const BTECH = new Set(['CS', 'IT', 'SE', 'MC', 'EC', 'EE', 'EP', 'ME', 'AE', 'PE', 'EN', 'CE', 'CH', 'BT']);
+const ALIAS = { CO: 'CS', CSE: 'CS', COE: 'CS', MCE: 'MC', ECE: 'EC', ENE: 'EN', MAM: 'AE', PIE: 'PE', CHE: 'CH' };
+
+// Which branches each 2027 drive is open to, role by role.
+export function openingsFrom(html) {
+  const drives = valueAfter(flightText(html), 'liveUpcoming');
+  if (!Array.isArray(drives)) throw new Error('No upcoming drives found on the page');
+  return drives
+    .filter((d) => d && (d.company_name || d.name))
+    .map((d) => ({
+      company: String(d.company_name || d.name).trim(),
+      roles: (d.roles || []).map((r) => {
+        const codes = (r.branches || []).map((b) => String(b).toUpperCase().trim());
+        const all = codes.includes('ALL');
+        const btech = [...new Set(codes.map((b) => ALIAS[b] || b).filter((b) => BTECH.has(b)))];
+        return {
+          role: String(r.title || '').trim(),
+          all,
+          branches: all ? [] : btech,
+          // Codes for M.Tech and other programmes (VLSI, PES, ...).
+          other: !all && codes.some((b) => !BTECH.has(ALIAS[b] || b)),
+          cgpa: num(r.minCgpa),
+        };
+      }),
+    }))
+    .filter((d) => d.roles.some((r) => r.all || r.branches.length));
+}
 
 // The flight payload is a series of self.__next_f.push([1,"<json string>"]) calls.
 export function flightText(html) {
@@ -109,5 +139,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     console.log(`Wrote ${offers.length} 2027 selections to data/2027-extra.json`);
   } catch (e) {
     console.log(`::warning::No 2027 selections: ${e.message}`);
+  }
+  try {
+    const drives = openingsFrom(html);
+    await writeFile(OUT_OPEN, `${JSON.stringify({ updated: new Date().toISOString(), drives })}\n`);
+    console.log(`Wrote eligible branches for ${drives.length} 2027 drives to data/2027-branches.json`);
+  } catch (e) {
+    console.log(`::warning::No 2027 branch lists: ${e.message}`);
   }
 }

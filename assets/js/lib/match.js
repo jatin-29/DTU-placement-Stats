@@ -204,7 +204,7 @@ const words = (name) => String(name).toLowerCase().replace(/&/g, ' and ').split(
 // Loose test for two spellings of one employer ("HCLTech" / "HCL",
 // "OYO (PRISM)" / "PRISM (OYO)", "EXL" / "EXL Digital").
 // Strict: the same name up to spelling, legal suffixes or word order.
-function sameCompanyStrict(a, b) {
+export function sameCompanyStrict(a, b) {
   const ka = companyKey(a);
   const kb = companyKey(b);
   if (isApart(ka, kb)) return false;

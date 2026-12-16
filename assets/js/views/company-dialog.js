@@ -1,9 +1,11 @@
 import { BRANCHES } from '../config.js';
 import { ICONS, catVar, debounce, fmt, html, raw } from '../lib/dom.js';
 import { domainFor, logoHtml } from '../lib/logos.js';
+import { openingsFor } from '../lib/openings.js';
 
 const dialog = document.getElementById('company-dialog');
 let current = null;
+let openSeason = null;
 let closeHref = null;
 
 dialog.addEventListener('close', () => {
@@ -79,10 +81,28 @@ function studentsTable(rows, live = true) {
   </table>`.toString();
 }
 
+// "Open to" chips, one row per role when the roles differ.
+function openTo(list) {
+  if (!list.length) return '';
+  const chips = (r) =>
+    r.all
+      ? html`<span class="open-all">All branches</span>`
+      : html`${r.branches.map((b) => html`<span title="${BRANCHES[b]?.name || b}">${b}</span>`)}${r.other ? html`<span class="open-other" title="M.Tech and other programmes">+ other programmes</span>` : ''}`;
+  const same = list.every((r) => r.all === list[0].all && r.branches.join() === list[0].branches.join());
+  return html`<div>
+    <h3>Open to</h3>
+    ${same
+      ? html`<div class="open-chips">${chips(list[0])}</div>`
+      : html`<div class="open-roles">${list.map((r) => html`<div class="open-role"><span class="open-role-name">${r.role || 'Role'}</span><div class="open-chips">${chips(r)}</div></div>`)}</div>`}
+  </div>`;
+}
+
 export function openCompany(c, m, ctx) {
   closeHref = ctx.hrefFor(m.season.id, 'companies', null, ctx.route.query);
-  if (current === c.slug && dialog.open) return;
+  // The same slug can exist in another season, so compare the season too.
+  if (current === c.slug && openSeason === m.season.id && dialog.open) return;
   current = c.slug;
+  openSeason = m.season.id;
   const live = m.season.live;
   const roles = roleRows(c, live);
   const postings = live ? [] : [...c.roles].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
@@ -113,6 +133,8 @@ export function openCompany(c, m, ctx) {
         <div class="tile"><div class="tile-label">Stipend</div><div class="tile-value">${c.maxStipend !== null ? html`${fmt.n1(c.maxStipend)}<small>K/mo</small>` : '—'}</div></div>
         ${live || c.cgpaCutoff ? html`<div class="tile"><div class="tile-label">CGPA cut-off</div><div class="tile-value">${c.cgpaCutoff ? fmt.n1(c.cgpaCutoff) : 'None'}</div></div>` : ''}
       </div>
+
+      ${openTo(openingsFor(m, c))}
 
       ${branchEntries.length
         ? html`<div><h3>Selections by branch</h3><div class="branch-chips">${branchEntries.map(
