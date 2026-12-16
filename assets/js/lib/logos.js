@@ -471,6 +471,17 @@ const KNOWN = {
   'Novus Hitech': 'novushitech.com',
   'Energy Infratech': 'energyinfratech.com',
   'GAIL': 'gailonline.com',
+  'S&P Global': 'spglobal.com',
+  'Graviton Research Capital': 'gravitontrading.com',
+  'PeopleStrong': 'peoplestrong.com',
+  'Neuralix': 'neuralix.ai',
+  'EatLean': 'eatlean.com',
+  'ZFunds': 'zfunds.in',
+  'Jacobs Solutions': 'jacobs.com',
+  'Bosch': 'bosch.in',
+  'Samsung C&T': 'samsungcnt.com',
+  'Raamtel Solution': 'raamtel.com',
+  'Virginia Transformer': 'vatransformer.com',
 };
 
 const DOMAINS = new Map(Object.entries(KNOWN).map(([name, domain]) => [companyKey(name), domain]));
