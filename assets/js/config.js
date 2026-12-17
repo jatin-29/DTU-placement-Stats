@@ -101,6 +101,9 @@ export const CONFIG = {
         // Quadeye 6M + PPO selections, announced 16 Dec 2026 (PPO CTC not announced).
         { roll: '23/IT/062', name: 'Harsh Jain', cgpa: 9.447, branch: 'IT', company: 'QuadEye securities', role: 'Operations Engineer', offer: '6M + PPO', stipend: 150, cat: 'Tech' },
         { roll: '23/CS/338', name: 'Rishabh Jha', cgpa: 9.349, branch: 'CS', company: 'QuadEye securities', role: 'Operations Engineer', offer: '6M + PPO', stipend: 150, cat: 'Tech' },
+        // Nubra (Zanskar Securities) 6M + PPO selections, announced 17 Dec 2026; PPO CTC from the posting.
+        { roll: '23/MC/128', name: 'Samay Jain', cgpa: 9.431, branch: 'MC', company: 'Nubra (Zanskar Securities)', role: 'Product Management Intern', offer: '6M + PPO', stipend: 70, ctc: 20, base: 15, cat: 'Non Tech' },
+        { roll: '23/PE/023', name: 'Divyansh Sharma', cgpa: 7.109, branch: 'PE', company: 'Nubra (Zanskar Securities)', role: 'Product Management Intern', offer: '6M + PPO', stipend: 70, ctc: 20, base: 15, cat: 'Non Tech' },
       ],
       // Batch size per branch and per CGPA band (from the sheet's Analytics tab).
       branchStrength: {
