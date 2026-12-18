@@ -482,6 +482,13 @@ const KNOWN = {
   'Samsung C&T': 'samsungcnt.com',
   'Raamtel Solution': 'raamtel.com',
   'Virginia Transformer': 'vatransformer.com',
+  'OneSpan': 'onespan.com',
+  'Credgenics': 'credgenics.com',
+  'InterGlobe Aviation Limited (IndiGo)': 'goindigo.in',
+  'Avaada Energy': 'avaada.com',
+  'Turner & Townsend': 'turnerandtownsend.com',
+  'Voltas': 'voltas.com',
+  'Azisly.ai': 'azisly.ai',
 };
 
 const DOMAINS = new Map(Object.entries(KNOWN).map(([name, domain]) => [companyKey(name), domain]));
