@@ -104,6 +104,11 @@ export const CONFIG = {
         // Nubra (Zanskar Securities) 6M + PPO selections, announced 17 Dec 2026; PPO CTC from the posting.
         { roll: '23/MC/128', name: 'Samay Jain', cgpa: 9.431, branch: 'MC', company: 'Nubra (Zanskar Securities)', role: 'Product Management Intern', offer: '6M + PPO', stipend: 70, ctc: 20, base: 15, cat: 'Non Tech' },
         { roll: '23/PE/023', name: 'Divyansh Sharma', cgpa: 7.109, branch: 'PE', company: 'Nubra (Zanskar Securities)', role: 'Product Management Intern', offer: '6M + PPO', stipend: 70, ctc: 20, base: 15, cat: 'Non Tech' },
+        // GoodSpace.ai 6M + PPO extended selection, announced 19 Dec 2026.
+        { roll: '23/EC/255', name: 'Aryan Khandelwal', cgpa: 6.102, branch: 'EC', company: 'GoodSpace.ai', role: 'Growth Marketer', offer: '6M + PPO', stipend: 30, ctc: 12, base: 9, cat: 'Non Tech' },
+        // Genpact FTE selections, announced 19 Dec 2026.
+        { roll: '23/EC/007', name: 'Achal Mishra', cgpa: 8.398, branch: 'EC', company: 'Genpact', role: 'CIP', offer: 'FTE', ctc: 12, base: 10, cat: 'Non Tech' },
+        { roll: '23/EC/143', name: 'Niza Garg', cgpa: 8.272, branch: 'EC', company: 'Genpact', role: 'POS', offer: 'FTE', ctc: 12, base: 10, cat: 'Non Tech' },
       ],
       // Batch size per branch and per CGPA band (from the sheet's Analytics tab).
       branchStrength: {
