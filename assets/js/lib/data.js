@@ -56,7 +56,12 @@ function modelFromTabs(season, tabs, meta, extra = [], openings = null) {
   const students = tabs[season.tabs.students] || [];
   const companies = tabs[season.tabs.companies] || [];
   const companyNames = companyRowsFromRows(companies).map((r) => r.company);
-  const offers = applyOverrides(mergeExtra(addReported(offersFromRows(students), season.reported), extra, companyNames), season.overrides);
+  const sheet = offersFromRows(students);
+  const withReported = addReported(sheet, season.reported);
+  const fromTracker = mergeExtra(withReported, extra, companyNames).slice(withReported.length);
+  // Selections reported here are the newest news, so they go last: the
+  // "Recently placed" list reads from the end.
+  const offers = applyOverrides([...sheet, ...fromTracker, ...withReported.slice(sheet.length)], season.overrides);
   // Drives reported finished with no selections, while the sheet still has them blank.
   const closed = new Set((season.closedNoSelection || []).map(companyKey));
   const rows = companyRowsFromRows(companies).map((r) => (r.count === null && closed.has(r.companyKey) ? { ...r, count: 0 } : r));
