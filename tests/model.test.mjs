@@ -104,12 +104,3 @@ test('reported selections show until the live data lists them', async () => {
   const noCgpa = addReported(other, [{ ...rep[0], cgpa: undefined }]);
   assert.equal(noCgpa[1].cgpa, 8.5);
 });
-
-test('orderedRecentBatches puts announced companies first, newer rows above them', async () => {
-  const { orderedRecentBatches } = await import('../assets/js/lib/stats.js');
-  const o = (k) => ({ companyKey: k });
-  const offers = [o('a'), o('b'), o('c'), o('a'), o('d'), o('e')];
-  const order = (bs) => bs.map((b) => `${b.companyKey}${b.offers.length}`).join(' ');
-  assert.equal(order(orderedRecentBatches(offers, ['a', 'c'], 6)), 'e1 d1 a2 c1 b1');
-  assert.equal(order(orderedRecentBatches(offers, [], 3)), 'e1 d1 a1');
-});

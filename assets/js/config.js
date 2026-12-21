@@ -47,10 +47,6 @@ export const CONFIG = {
       // Companies whose process ended with no selections, shown as such even
       // while the live data still leaves their count blank.
       closedNoSelection: ['Cmart Solutions'],
-      // Newest results first, as announced, for "Recently placed" when the
-      // sheet's row order is out of date. Selections the sheet adds after
-      // these still show above them.
-      recentOrder: ['United Airlines', 'Magicpin', 'Genpact', 'GoodSpace.ai', 'Open Network for Digital Commerce (ONDC)', 'Oracle'],
       reported: [
         // Samsung E&A FTE selections, announced 4 Nov 2026.
         { roll: '23/CH/097', name: 'Shashwat Yadav', cgpa: 7.243, branch: 'CH', role: 'GET (Execution)', ...SAMSUNG_EA },
