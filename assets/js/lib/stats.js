@@ -71,6 +71,23 @@ export function recentBatches(offers, limit = 6) {
   return batches;
 }
 
+// recentBatches, but the companies in `order` (newest first) come as whole
+// batches in that order. Batches the data added after their last row are
+// newer, so they stay on top.
+export function orderedRecentBatches(offers, order = [], limit = 6, keyOf = (n) => n) {
+  if (!order.length) return recentBatches(offers, limit);
+  const keys = [...new Set(order.map(keyOf))];
+  const pinned = new Set(keys);
+  let lastPinned = -1;
+  offers.forEach((o, i) => { if (pinned.has(o.companyKey)) lastPinned = i; });
+  const newer = recentBatches(offers.slice(lastPinned + 1), limit).filter((b) => !pinned.has(b.companyKey));
+  const fixed = keys
+    .map((k) => ({ companyKey: k, offers: offers.filter((o) => o.companyKey === k) }))
+    .filter((b) => b.offers.length);
+  const rest = recentBatches(offers.filter((o, i) => i <= lastPinned && !pinned.has(o.companyKey)), limit);
+  return [...newer, ...fixed, ...rest].slice(0, limit);
+}
+
 export function buildModel(season, offers, companyRows = [], meta = {}) {
   const strength = season.branchStrength || {};
   const batchTotal = Object.values(strength).reduce((a, b) => a + b, 0);

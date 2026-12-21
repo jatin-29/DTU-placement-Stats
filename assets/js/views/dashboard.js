@@ -1,6 +1,7 @@
 import { BRANCHES, CATEGORIES } from '../config.js';
 import { barChart, catColor, palette } from '../lib/charts.js';
-import { recentBatches } from '../lib/stats.js';
+import { orderedRecentBatches } from '../lib/stats.js';
+import { companyKey } from '../lib/normalize.js';
 import { catClass, catVar, fmt, html, raw } from '../lib/dom.js';
 import { logoHtml } from '../lib/logos.js';
 
@@ -137,7 +138,7 @@ function rememberVisit(id, keys) {
 const STUDENTS_SHOWN = 8;
 
 function recentSection(m, ctx) {
-  const batches = recentBatches(m.offers, 6);
+  const batches = orderedRecentBatches(m.offers, m.season.recentOrder, Math.max(6, m.season.recentOrder?.length || 0), companyKey);
   if (!batches.length) return '';
   const sId = m.season.id;
   const keyOf = (o) => `${o.studentKey}|${o.companyKey}`;
