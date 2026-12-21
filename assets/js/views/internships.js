@@ -143,7 +143,7 @@ export function renderInternships(root, m) {
     </div>
     <p class="result-count" data-count></p>
     <div class="intern-grid" data-grid></div>
-    <p class="yoy-foot">Student names are not published for this batch, so selections are counted per company. “Other” covers branches outside CS, IT and SE. CGPA cut-off: “None” means no cut-off, “—” means it was not recorded. New selections appear here automatically.</p>
+    <p class="yoy-foot">Student names are not published for this batch, so selections are counted per company. “Other” covers branches outside CS, IT and SE. CGPA cut-off: “None” means no cut-off, “—” means it was not recorded.</p>
   `;
 
   barChart(root.querySelector('#in-branch'), {
