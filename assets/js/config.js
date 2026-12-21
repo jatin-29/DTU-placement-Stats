@@ -109,6 +109,8 @@ export const CONFIG = {
         // Genpact FTE selections, announced 19 Dec 2026.
         { roll: '23/EC/007', name: 'Achal Mishra', cgpa: 8.398, branch: 'EC', company: 'Genpact', role: 'CIP', offer: 'FTE', ctc: 12, base: 10, cat: 'Non Tech' },
         { roll: '23/EC/143', name: 'Niza Garg', cgpa: 8.272, branch: 'EC', company: 'Genpact', role: 'POS', offer: 'FTE', ctc: 12, base: 10, cat: 'Non Tech' },
+        // United Airlines 6M + FTE extended selection, announced 21 Dec 2026.
+        { roll: '23/CS/413', name: 'Sneha Panwar', cgpa: 8.157, branch: 'CS', company: 'United Airlines', role: 'Associate Analyst - DA', offer: '6M + FTE', stipend: 40, ctc: 12, base: 10.5, cat: 'Non Tech' },
       ],
       // Batch size per branch and per CGPA band (from the sheet's Analytics tab).
       branchStrength: {
