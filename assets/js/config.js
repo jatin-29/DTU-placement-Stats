@@ -50,7 +50,7 @@ export const CONFIG = {
       // Newest results first, as announced, for "Recently placed" when the
       // sheet's row order is out of date. Selections the sheet adds after
       // these still show above them.
-      recentOrder: ['Innodata India Pvt Ltd', 'PeopleStrong', 'United Airlines', 'Magicpin', 'Genpact', 'GoodSpace.ai', 'Open Network for Digital Commerce (ONDC)', 'Oracle'],
+      recentOrder: ['Park+', 'Innodata India Pvt Ltd', 'PeopleStrong', 'United Airlines', 'Magicpin', 'Genpact', 'GoodSpace.ai', 'Open Network for Digital Commerce (ONDC)', 'Oracle'],
       reported: [
         // Samsung E&A FTE selections, announced 4 Nov 2026.
         { roll: '23/CH/097', name: 'Shashwat Yadav', cgpa: 7.243, branch: 'CH', role: 'GET (Execution)', ...SAMSUNG_EA },
@@ -119,6 +119,10 @@ export const CONFIG = {
         { roll: '23/CS/469', name: 'Yash Goyal', cgpa: 7.767, branch: 'CS', company: 'Innodata India Pvt Ltd', offer: '6M + FTE', stipend: 30, ctc: 17, base: 14, cat: 'Tech' },
         { roll: '23/CS/407', name: 'Shubham Negi', cgpa: 8.428, branch: 'CS', company: 'Innodata India Pvt Ltd', offer: '6M + FTE', stipend: 30, ctc: 17, base: 14, cat: 'Tech' },
         { roll: '23/EP/121', name: 'Ankit Kumar', cgpa: 8.0, branch: 'EP', company: 'Innodata India Pvt Ltd', offer: '6M + FTE', stipend: 30, ctc: 17, base: 14, cat: 'Tech' },
+        { roll: '23/EC/071', name: 'Dhruv Rai', cgpa: 7.464, branch: 'EC', company: 'Park+', role: 'SDE Backend Intern', offer: '6M + PPO', stipend: 30, ctc: 30.5, base: 8.5, cat: 'Tech' },
+        { roll: '23/SE/116', name: 'Prashant Pal', cgpa: 8.176, branch: 'SE', company: 'Park+', role: 'SDE Backend Intern', offer: '6M + PPO', stipend: 30, ctc: 30.5, base: 8.5, cat: 'Tech' },
+        { roll: '23/MC/151', name: 'Siddharth Jha', cgpa: 8.193, branch: 'MC', company: 'Park+', role: 'SDE Backend Intern', offer: '6M + PPO', stipend: 30, ctc: 30.5, base: 8.5, cat: 'Tech' },
+        { roll: '23/EE/298', name: 'Yash Yadav', cgpa: 7.132, branch: 'EE', company: 'Park+', role: 'Product Intern', offer: '6M + PPO', stipend: 30, ctc: 30.5, base: 8.5, cat: 'Non Tech' },
       ],
       // Batch size per branch and per CGPA band (from the sheet's Analytics tab).
       branchStrength: {
