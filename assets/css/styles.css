@@ -2861,3 +2861,56 @@ main {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Christmas (lib/festive.js adds .festive, 10 Dec – 6 Jan) ---------- */
+.snow {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 15;
+}
+.festive .brand-mark {
+  position: relative;
+  overflow: visible;
+}
+.brand-mark svg.santa-hat {
+  position: absolute;
+  width: 34px;
+  height: 26px;
+  top: -15px;
+  right: -12px;
+  transform: rotate(18deg);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+  pointer-events: none;
+}
+.snow-toggle[aria-pressed='true'] {
+  color: #3b82c4;
+}
+.festive .topbar {
+  box-shadow: none;
+}
+.festive .topbar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 6px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12px 3px, #e23b44 2.6px, transparent 3.2px) 0 0 / 96px 6px repeat-x,
+    radial-gradient(circle at 36px 3px, #f3b72b 2.6px, transparent 3.2px) 0 0 / 96px 6px repeat-x,
+    radial-gradient(circle at 60px 3px, #2fa35a 2.6px, transparent 3.2px) 0 0 / 96px 6px repeat-x,
+    radial-gradient(circle at 84px 3px, #3b82c4 2.6px, transparent 3.2px) 0 0 / 96px 6px repeat-x,
+    linear-gradient(var(--brand), var(--brand)) 0 2.5px / 100% 1px no-repeat;
+  animation: twinkle 2.4s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  from { opacity: 1; }
+  to { opacity: 0.55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .festive .topbar::before { animation: none; }
+}

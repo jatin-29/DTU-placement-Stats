@@ -12,6 +12,7 @@ import { renderStudents } from './views/students.js';
 import { renderCompare } from './views/compare.js';
 import { renderInternships } from './views/internships.js';
 import { closeCompany, openCompany } from './views/company-dialog.js';
+import { installFestive } from './lib/festive.js';
 
 const VIEWS = {
   dashboard: { label: 'Dashboard', render: renderDashboard },
@@ -263,6 +264,8 @@ function onRoute() {
 }
 
 // ---------- theme ----------
+
+installFestive();
 
 function currentTheme() {
   const set = document.documentElement.getAttribute('data-theme');
