@@ -489,6 +489,12 @@ const KNOWN = {
   'Turner & Townsend': 'turnerandtownsend.com',
   'Voltas': 'voltas.com',
   'Azisly.ai': 'azisly.ai',
+  'AtkinsRealis': 'atkinsrealis.com',
+  'Capgrid': 'capgrid.in',
+  "Dr. Reddy's laboratories": 'drreddys.com',
+  'Hitachi Energy': 'hitachienergy.com',
+  'ZOPlay (WinZO Subsidiary)': 'winzogames.com',
+  'Zeratron Technologies': 'zeratrontech.com',
 };
 
 const DOMAINS = new Map(Object.entries(KNOWN).map(([name, domain]) => [companyKey(name), domain]));
