@@ -50,7 +50,7 @@ export const CONFIG = {
       // Newest results first, as announced, for "Recently placed" when the
       // sheet's row order is out of date. Selections the sheet adds after
       // these still show above them.
-      recentOrder: ['PeopleStrong', 'United Airlines', 'Magicpin', 'Genpact', 'GoodSpace.ai', 'Open Network for Digital Commerce (ONDC)', 'Oracle'],
+      recentOrder: ['Innodata India Pvt Ltd', 'PeopleStrong', 'United Airlines', 'Magicpin', 'Genpact', 'GoodSpace.ai', 'Open Network for Digital Commerce (ONDC)', 'Oracle'],
       reported: [
         // Samsung E&A FTE selections, announced 4 Nov 2026.
         { roll: '23/CH/097', name: 'Shashwat Yadav', cgpa: 7.243, branch: 'CH', role: 'GET (Execution)', ...SAMSUNG_EA },
@@ -115,6 +115,10 @@ export const CONFIG = {
         { roll: '23/EC/143', name: 'Niza Garg', cgpa: 8.272, branch: 'EC', company: 'Genpact', role: 'POS', offer: 'FTE', ctc: 12, base: 10, cat: 'Non Tech' },
         // United Airlines 6M + FTE extended selection, announced 21 Dec 2026.
         { roll: '23/CS/413', name: 'Sneha Panwar', cgpa: 8.157, branch: 'CS', company: 'United Airlines', role: 'Associate Analyst - DA', offer: '6M + FTE', stipend: 40, ctc: 12, base: 10.5, cat: 'Non Tech' },
+        // Innodata: role not announced (drive had AI/ML, Full Stack, Data Engineer, Cybersecurity).
+        { roll: '23/CS/469', name: 'Yash Goyal', cgpa: 7.767, branch: 'CS', company: 'Innodata India Pvt Ltd', offer: '6M + FTE', stipend: 30, ctc: 17, base: 14, cat: 'Tech' },
+        { roll: '23/CS/407', name: 'Shubham Negi', cgpa: 8.428, branch: 'CS', company: 'Innodata India Pvt Ltd', offer: '6M + FTE', stipend: 30, ctc: 17, base: 14, cat: 'Tech' },
+        { roll: '23/EP/121', name: 'Ankit Kumar', cgpa: 8.0, branch: 'EP', company: 'Innodata India Pvt Ltd', offer: '6M + FTE', stipend: 30, ctc: 17, base: 14, cat: 'Tech' },
       ],
       // Batch size per branch and per CGPA band (from the sheet's Analytics tab).
       branchStrength: {
