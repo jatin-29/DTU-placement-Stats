@@ -136,7 +136,7 @@ export const CONFIG = {
         { roll: '23/CS/248', name: 'Mayank Singh', cgpa: 7.592, branch: 'CS', company: 'Tech Mahindra', role: 'AI Engineer', offer: 'FTE', ctc: 10, cat: 'Tech' },
         { roll: '23/EE/334', name: 'Rakshit Yadav', cgpa: 7.522, branch: 'EE', company: 'Tech Mahindra', role: 'AI Engineer', offer: 'FTE', ctc: 10, cat: 'Tech' },
         { roll: '23/EC/130', name: 'Medhansh Mathur', cgpa: 6.885, branch: 'EC', company: 'Tech Mahindra', role: 'AI Engineer', offer: 'FTE', ctc: 10, cat: 'Tech' },
-        // HCLTech Agentic AI Developer; Vaibhav Kumar's CGPA is not on ResultHub.
+        // HCLTech Agentic AI Developer; Vaibhav Kumar (2K22/EE/289, earlier batch) left out, as in the sheet.
         { roll: '23/EE/144', name: 'Manjeet', cgpa: 8.389, branch: 'EE', company: 'HCLTech', role: 'Agentic AI Developer', offer: 'FTE', ctc: 10, base: 8, cat: 'Tech' },
         { roll: '23/EE/004', name: 'Aayush Mishra', cgpa: 7.056, branch: 'EE', company: 'HCLTech', role: 'Agentic AI Developer', offer: 'FTE', ctc: 10, base: 8, cat: 'Tech' },
         { roll: '23/EE/320', name: 'Krrish Kumar', cgpa: 8.215, branch: 'EE', company: 'HCLTech', role: 'Agentic AI Developer', offer: 'FTE', ctc: 10, base: 8, cat: 'Tech' },
@@ -144,7 +144,6 @@ export const CONFIG = {
         { roll: '23/EC/155', name: 'Pratik Singh Negi', cgpa: 7.394, branch: 'EC', company: 'HCLTech', role: 'Agentic AI Developer', offer: 'FTE', ctc: 10, base: 8, cat: 'Tech' },
         { roll: '23/IT/023', name: 'Anuj Pal', cgpa: 7.563, branch: 'IT', company: 'HCLTech', role: 'Agentic AI Developer', offer: 'FTE', ctc: 10, base: 8, cat: 'Tech' },
         { roll: '23/EE/338', name: 'Satyanand Choudhary', cgpa: 7.952, branch: 'EE', company: 'HCLTech', role: 'Agentic AI Developer', offer: 'FTE', ctc: 10, base: 8, cat: 'Tech' },
-        { roll: '2K22/EE/289', name: 'Vaibhav Kumar', cgpa: null, branch: 'EE', company: 'HCLTech', role: 'Agentic AI Developer', offer: 'FTE', ctc: 10, base: 8, cat: 'Tech' },
         { roll: '23/EC/227', name: 'Vikash Kumar Yadav', cgpa: 7.701, branch: 'EC', company: 'HCLTech', role: 'Agentic AI Developer', offer: 'FTE', ctc: 10, base: 8, cat: 'Tech' },
         { roll: '23/EE/309', name: 'Anshul Yadav', cgpa: 7.665, branch: 'EE', company: 'HCLTech', role: 'Agentic AI Developer', offer: 'FTE', ctc: 10, base: 8, cat: 'Tech' },
         { roll: '23/IT/155', name: 'Shubham', cgpa: 7.351, branch: 'IT', company: 'HCLTech', role: 'Agentic AI Developer', offer: 'FTE', ctc: 10, base: 8, cat: 'Tech' },
