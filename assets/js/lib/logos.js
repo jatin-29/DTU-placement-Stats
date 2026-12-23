@@ -495,6 +495,8 @@ const KNOWN = {
   'Hitachi Energy': 'hitachienergy.com',
   'ZOPlay (WinZO Subsidiary)': 'winzogames.com',
   'Zeratron Technologies': 'zeratrontech.com',
+  'Analog Devices': 'analog.com',
+  'Vehant Technologies': 'vehant.com',
 };
 
 const DOMAINS = new Map(Object.entries(KNOWN).map(([name, domain]) => [companyKey(name), domain]));
