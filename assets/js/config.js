@@ -131,6 +131,11 @@ export const CONFIG = {
         { roll: '23/EE/012', name: 'Aditya Ansh Vishwakarma', cgpa: 8.37, branch: 'EE', company: 'Avaada Energy', role: 'Graduate Engineer Trainee (GET)', offer: 'FTE', ctc: 7, cat: 'Core' },
         { roll: '23/ME/342', name: 'Sarannye Rathi', cgpa: 7.576, branch: 'ME', company: 'Avaada Energy', role: 'Graduate Engineer Trainee (GET)', offer: 'FTE', ctc: 7, cat: 'Core' },
         { roll: '23/ME/019', name: 'Abhishek Singh', cgpa: 8.365, branch: 'ME', company: 'Avaada Energy', role: 'Graduate Engineer Trainee (GET)', offer: 'FTE', ctc: 7, cat: 'Core' },
+        // Tech Mahindra AI Engineer; Abhay Diwakar (25/DSC/25, M.Tech) left out.
+        { roll: '23/EE/178', name: 'Prakhar Singh', cgpa: 8.136, branch: 'EE', company: 'Tech Mahindra', role: 'AI Engineer', offer: 'FTE', ctc: 10, cat: 'Tech' },
+        { roll: '23/CS/248', name: 'Mayank Singh', cgpa: 7.592, branch: 'CS', company: 'Tech Mahindra', role: 'AI Engineer', offer: 'FTE', ctc: 10, cat: 'Tech' },
+        { roll: '23/EE/334', name: 'Rakshit Yadav', cgpa: 7.522, branch: 'EE', company: 'Tech Mahindra', role: 'AI Engineer', offer: 'FTE', ctc: 10, cat: 'Tech' },
+        { roll: '23/EC/130', name: 'Medhansh Mathur', cgpa: 6.885, branch: 'EC', company: 'Tech Mahindra', role: 'AI Engineer', offer: 'FTE', ctc: 10, cat: 'Tech' },
       ],
       // Batch size per branch and per CGPA band (from the sheet's Analytics tab).
       branchStrength: {
