@@ -50,7 +50,7 @@ export const CONFIG = {
       // Newest results first, as announced, for "Recently placed" when the
       // sheet's row order is out of date. Selections the sheet adds after
       // these still show above them.
-      recentOrder: ['Park+', 'Innodata India Pvt Ltd', 'PeopleStrong', 'United Airlines', 'Magicpin', 'Genpact', 'GoodSpace.ai', 'Open Network for Digital Commerce (ONDC)', 'Oracle'],
+      recentOrder: ['Avaada Energy', 'Park+', 'Innodata India Pvt Ltd', 'PeopleStrong', 'United Airlines', 'Magicpin', 'Genpact', 'GoodSpace.ai', 'Open Network for Digital Commerce (ONDC)', 'Oracle'],
       reported: [
         // Samsung E&A FTE selections, announced 4 Nov 2026.
         { roll: '23/CH/097', name: 'Shashwat Yadav', cgpa: 7.243, branch: 'CH', role: 'GET (Execution)', ...SAMSUNG_EA },
@@ -123,6 +123,14 @@ export const CONFIG = {
         { roll: '23/SE/116', name: 'Prashant Pal', cgpa: 8.176, branch: 'SE', company: 'Park+', role: 'SDE Backend Intern', offer: '6M + PPO', stipend: 30, ctc: 30.5, base: 8.5, cat: 'Tech' },
         { roll: '23/MC/151', name: 'Siddharth Jha', cgpa: 8.193, branch: 'MC', company: 'Park+', role: 'SDE Backend Intern', offer: '6M + PPO', stipend: 30, ctc: 30.5, base: 8.5, cat: 'Tech' },
         { roll: '23/EE/298', name: 'Yash Yadav', cgpa: 7.132, branch: 'EE', company: 'Park+', role: 'Product Intern', offer: '6M + PPO', stipend: 30, ctc: 30.5, base: 8.5, cat: 'Non Tech' },
+        { roll: '23/CS/050', name: 'Anand Pakharia', cgpa: 8.535, branch: 'CS', company: 'Avaada Energy', role: 'Graduate Engineer Trainee (GET)', offer: 'FTE', ctc: 7, cat: 'Core' },
+        { roll: '23/CS/056', name: 'Anish Gupta', cgpa: 7.415, branch: 'CS', company: 'Avaada Energy', role: 'Graduate Engineer Trainee (GET)', offer: 'FTE', ctc: 7, cat: 'Core' },
+        { roll: '23/SE/181', name: 'Yug', cgpa: 7.904, branch: 'SE', company: 'Avaada Energy', role: 'Graduate Engineer Trainee (GET)', offer: 'FTE', ctc: 7, cat: 'Core' },
+        { roll: '23/IT/082', name: 'Keshav Bansal', cgpa: 8.759, branch: 'IT', company: 'Avaada Energy', role: 'Graduate Engineer Trainee (GET)', offer: 'FTE', ctc: 7, cat: 'Core' },
+        { roll: '23/EE/308', name: 'Anmol Kapoor', cgpa: 7.957, branch: 'EE', company: 'Avaada Energy', role: 'Graduate Engineer Trainee (GET)', offer: 'FTE', ctc: 7, cat: 'Core' },
+        { roll: '23/EE/012', name: 'Aditya Ansh Vishwakarma', cgpa: 8.37, branch: 'EE', company: 'Avaada Energy', role: 'Graduate Engineer Trainee (GET)', offer: 'FTE', ctc: 7, cat: 'Core' },
+        { roll: '23/ME/342', name: 'Sarannye Rathi', cgpa: 7.576, branch: 'ME', company: 'Avaada Energy', role: 'Graduate Engineer Trainee (GET)', offer: 'FTE', ctc: 7, cat: 'Core' },
+        { roll: '23/ME/019', name: 'Abhishek Singh', cgpa: 8.365, branch: 'ME', company: 'Avaada Energy', role: 'Graduate Engineer Trainee (GET)', offer: 'FTE', ctc: 7, cat: 'Core' },
       ],
       // Batch size per branch and per CGPA band (from the sheet's Analytics tab).
       branchStrength: {
