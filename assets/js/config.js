@@ -153,6 +153,7 @@ export const CONFIG = {
         { roll: '23/EC/048', name: 'Aviral Mishra', cgpa: 7.152, branch: 'EC', company: 'HCLTech', role: 'Agentic AI Developer', offer: 'FTE', ctc: 10, base: 8, cat: 'Tech' },
         { roll: '23/MC/206', name: 'Mohd Mursaleen', cgpa: 8.1, branch: 'MC', company: 'HCLTech', role: 'Agentic AI Developer', offer: 'FTE', ctc: 10, base: 8, cat: 'Tech' },
         { roll: '23/EE/191', name: 'Raj Shekhar', cgpa: 6.972, branch: 'EE', company: 'HCLTech', role: 'Agentic AI Developer', offer: 'FTE', ctc: 10, base: 8, cat: 'Tech' },
+        { roll: '23/CS/291', name: 'Om', cgpa: 7.992, branch: 'CS', company: 'DOTPE', role: 'Engineering Internship (Software)', offer: '6M + PPO', stipend: 25, ctc: 10, base: 7, cat: 'Tech' },
       ],
       // Batch size per branch and per CGPA band (from the sheet's Analytics tab).
       branchStrength: {
