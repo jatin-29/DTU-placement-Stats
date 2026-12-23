@@ -127,8 +127,8 @@ export function installFestive() {
 }
 
 // ---------- frozen "Recently placed" cards ----------
-// The first three cards sit under a sheet of ice. A tap breaks it, a sleigh
-// flies off, and that card stays open on later visits. New results arrive
+// The first three cards sit under a sheet of ice. A tap breaks it, and that
+// card stays open on later visits. New results arrive
 // frozen again.
 
 const BROKEN_KEY = 'ice-broken';
@@ -190,30 +190,7 @@ function shatter(card, ice, still) {
     }
   }
 
-  // Santa pops out of the card, then the sleigh carries him off.
-  const santa = document.createElement('div');
-  santa.className = 'sleigh';
-  santa.innerHTML = '<span class="sleigh-ride">🦌🦌🛷🎅</span><span class="sleigh-says">Ho ho ho!</span>';
-  layer.append(santa);
-  const pop = santa.animate(
-    [
-      { transform: 'translate(-50%,-50%) scale(0.2)', opacity: 0 },
-      { transform: 'translate(-50%,-50%) scale(1.15)', opacity: 1, offset: 0.6 },
-      { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
-    ],
-    { duration: 450, delay: 250, easing: 'ease-out', fill: 'forwards' },
-  );
-  pop.onfinish = () => {
-    const fly = santa.animate(
-      [
-        { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
-        { transform: `translate(calc(-50% - ${box.left + box.width}px), calc(-50% - ${box.top + 220}px)) scale(0.45)`, opacity: 0 },
-      ],
-      { duration: 1700, delay: 350, easing: 'cubic-bezier(.5,0,.75,.4)', fill: 'forwards' },
-    );
-    fly.onfinish = () => layer.remove();
-  };
-  setTimeout(() => layer.remove(), 4000);
+  setTimeout(() => layer.remove(), 1600);
 }
 
 export function frostRecentCards(root) {
