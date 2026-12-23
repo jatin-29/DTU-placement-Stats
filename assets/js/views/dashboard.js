@@ -4,6 +4,7 @@ import { orderedRecentBatches } from '../lib/stats.js';
 import { companyKey } from '../lib/normalize.js';
 import { catClass, catVar, fmt, html, raw } from '../lib/dom.js';
 import { logoHtml } from '../lib/logos.js';
+import { frostRecentCards } from '../lib/festive.js';
 
 function tile(label, value, unit, note) {
   return html`<div class="tile">
@@ -158,7 +159,7 @@ function recentSection(m, ctx) {
       .filter(Boolean)
       .join(' · ');
     const shown = b.offers.slice(0, STUDENTS_SHOWN);
-    return html`<article class="panel recent-card ${i === 0 ? 'is-latest' : ''}">
+    return html`<article class="panel recent-card ${i === 0 ? 'is-latest' : ''}" data-batch="${b.companyKey}|${b.offers.length}|${keyOf(b.offers[b.offers.length - 1])}">
       <div class="recent-head">
         <a class="company-link" href="${ctx.hrefFor(sId, 'companies', c.slug)}">${raw(logoHtml(c, 'md'))}<span class="recent-name">${c.name}</span></a>
         ${i === 0 ? html`<span class="recent-badge is-latest">Latest</span>` : ''}
@@ -246,6 +247,7 @@ export function renderDashboard(root, m, ctx) {
     </div>
   `;
 
+  frostRecentCards(root);
   const p = palette();
   const branchRows = m.branches.filter((b) => b.offers > 0).sort((a, b) => b.offers - a.offers);
   const toStudents = (code) => ctx.navigate(ctx.hrefFor(s.id, 'students', null, { branch: code }));

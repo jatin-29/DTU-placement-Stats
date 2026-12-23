@@ -125,3 +125,118 @@ export function installFestive() {
   });
   apply(snowWanted());
 }
+
+// ---------- frozen "Recently placed" cards ----------
+// The first three cards sit under a sheet of ice. A tap breaks it, a sleigh
+// flies off, and that card stays open on later visits. New results arrive
+// frozen again.
+
+const BROKEN_KEY = 'ice-broken';
+const FROZEN = 3;
+
+function brokenSet() {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(BROKEN_KEY) || '[]'));
+  } catch {
+    return new Set();
+  }
+}
+
+function remember(key) {
+  const keys = [...brokenSet(), key].slice(-40);
+  try {
+    localStorage.setItem(BROKEN_KEY, JSON.stringify(keys));
+  } catch {
+    /* storage unavailable */
+  }
+}
+
+const CRACKS =
+  '<svg class="ice-cracks" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 40 30 62 12 96 34 130 20 168 38 200 26M18 120 34 86 70 92 88 62 120 74 150 50 200 64M96 34 88 62M62 12 70 0M150 50 168 38" /></svg>';
+
+function shatter(card, ice, still) {
+  ice.remove();
+  card.classList.remove('is-frozen');
+  if (still) return;
+  const box = card.getBoundingClientRect();
+  const layer = document.createElement('div');
+  layer.className = 'ice-fx';
+  layer.setAttribute('aria-hidden', 'true');
+  Object.assign(layer.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, height: `${box.height}px` });
+  document.body.append(layer);
+
+  // Shards: a 4x3 grid of jagged pieces that drop and spin away.
+  const cols = 4;
+  const rows = 3;
+  const j = () => (Math.random() * 14 - 7).toFixed(1);
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const s = document.createElement('i');
+      s.className = 'ice-shard';
+      const x0 = (c / cols) * 100;
+      const y0 = (r / rows) * 100;
+      const x1 = ((c + 1) / cols) * 100;
+      const y1 = ((r + 1) / rows) * 100;
+      s.style.clipPath = `polygon(${x0}% ${y0}%, calc(${x1}% + ${j()}px) calc(${y0}% + ${j()}px), ${x1}% ${y1}%, calc(${x0}% + ${j()}px) calc(${y1}% + ${j()}px))`;
+      layer.append(s);
+      const dx = (c - (cols - 1) / 2) * (30 + Math.random() * 40);
+      s.animate(
+        [
+          { transform: 'translate(0,0) rotate(0)', opacity: 1 },
+          { transform: `translate(${dx}px, ${box.height * 0.9 + Math.random() * 120}px) rotate(${Math.random() * 120 - 60}deg)`, opacity: 0 },
+        ],
+        { duration: 800 + Math.random() * 400, delay: Math.random() * 120, easing: 'cubic-bezier(.4,.1,.8,.6)', fill: 'forwards' },
+      );
+    }
+  }
+
+  // Santa pops out of the card, then the sleigh carries him off.
+  const santa = document.createElement('div');
+  santa.className = 'sleigh';
+  santa.innerHTML = '<span class="sleigh-ride">🦌🦌🛷🎅</span><span class="sleigh-says">Ho ho ho!</span>';
+  layer.append(santa);
+  const pop = santa.animate(
+    [
+      { transform: 'translate(-50%,-50%) scale(0.2)', opacity: 0 },
+      { transform: 'translate(-50%,-50%) scale(1.15)', opacity: 1, offset: 0.6 },
+      { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
+    ],
+    { duration: 450, delay: 250, easing: 'ease-out', fill: 'forwards' },
+  );
+  pop.onfinish = () => {
+    const fly = santa.animate(
+      [
+        { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
+        { transform: `translate(calc(-50% - ${box.left + box.width}px), calc(-50% - ${box.top + 220}px)) scale(0.45)`, opacity: 0 },
+      ],
+      { duration: 1700, delay: 350, easing: 'cubic-bezier(.5,0,.75,.4)', fill: 'forwards' },
+    );
+    fly.onfinish = () => layer.remove();
+  };
+  setTimeout(() => layer.remove(), 4000);
+}
+
+export function frostRecentCards(root) {
+  if (!isFestive()) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const broken = brokenSet();
+  const cards = [...root.querySelectorAll('.recent-card[data-batch]')].slice(0, FROZEN);
+  for (const card of cards) {
+    const key = card.dataset.batch;
+    if (broken.has(key)) continue;
+    card.classList.add('is-frozen');
+    const ice = document.createElement('button');
+    ice.type = 'button';
+    ice.className = 'ice';
+    const name = card.querySelector('.recent-name')?.textContent || 'this card';
+    ice.setAttribute('aria-label', `Break the ice on ${name}`);
+    ice.innerHTML = `${CRACKS}<span class="ice-hint">Tap to break the ice ❄</span>`;
+    ice.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      remember(key);
+      shatter(card, ice, still);
+    }, { once: true });
+    card.append(ice);
+  }
+}
