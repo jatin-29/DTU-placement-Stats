@@ -165,6 +165,11 @@ export const CONFIG = {
         { roll: '23/ME/200', name: 'Pranav Saini', cgpa: 8.215, branch: 'ME', company: 'Maruti Suzuki', offer: 'FTE', cat: 'Core' },
         { roll: '23/ME/013', name: 'Abhinav Kumar', cgpa: 7.723, branch: 'ME', company: 'Maruti Suzuki', offer: 'FTE', cat: 'Core' },
         { roll: '23/ME/326', name: 'Chandramani Singh', cgpa: 7.757, branch: 'ME', company: 'Maruti Suzuki', offer: 'FTE', cat: 'Core' },
+        { roll: '23/CE/187', name: 'Vikramaditya Sharma', cgpa: 8.894, branch: 'CE', company: 'Energy Infratech', role: 'GET', offer: '6M + PPO', stipend: 35, ctc: 6, base: 6, cat: 'Core' },
+        { roll: '23/EE/337', name: 'Sambhav', cgpa: 7.22, branch: 'EE', company: 'Energy Infratech', role: 'GET', offer: '6M + PPO', stipend: 35, ctc: 6, base: 6, cat: 'Core' },
+        { roll: '23/EN/101', name: 'Naman Bishambhu', cgpa: 7.719, branch: 'EN', company: 'Energy Infratech', role: 'GET', offer: '6M + PPO', stipend: 35, ctc: 6, base: 6, cat: 'Core' },
+        { roll: '23/EN/051', name: 'Priyam Simalti', cgpa: 7.453, branch: 'EN', company: 'Energy Infratech', role: 'GET', offer: '6M + PPO', stipend: 35, ctc: 6, base: 6, cat: 'Core' },
+        { roll: '23/ME/016', name: 'Abhishek', cgpa: 8.228, branch: 'ME', company: 'Energy Infratech', role: 'GET', offer: '6M + PPO', stipend: 35, ctc: 6, base: 6, cat: 'Core' },
       ],
       // Batch size per branch and per CGPA band (from the sheet's Analytics tab).
       branchStrength: {
