@@ -154,6 +154,17 @@ export const CONFIG = {
         { roll: '23/MC/206', name: 'Mohd Mursaleen', cgpa: 8.1, branch: 'MC', company: 'HCLTech', role: 'Agentic AI Developer', offer: 'FTE', ctc: 10, base: 8, cat: 'Tech' },
         { roll: '23/EE/191', name: 'Raj Shekhar', cgpa: 6.972, branch: 'EE', company: 'HCLTech', role: 'Agentic AI Developer', offer: 'FTE', ctc: 10, base: 8, cat: 'Tech' },
         { roll: '23/CS/291', name: 'Om', cgpa: 7.992, branch: 'CS', company: 'DOTPE', role: 'Engineering Internship (Software)', offer: '6M + PPO', stipend: 25, ctc: 10, base: 7, cat: 'Tech' },
+        // Maruti Suzuki: no posting in the sheet yet and no CTC in the announcement.
+        { roll: '23/ME/312', name: 'Aayushi Kumar Rana', cgpa: 7.584, branch: 'ME', company: 'Maruti Suzuki', offer: 'FTE', cat: 'Core' },
+        { roll: '23/ME/322', name: 'Aryan Pathak', cgpa: 8.378, branch: 'ME', company: 'Maruti Suzuki', offer: 'FTE', cat: 'Core' },
+        { roll: '23/ME/292', name: 'Vyom Raturi', cgpa: 9.378, branch: 'ME', company: 'Maruti Suzuki', offer: 'FTE', cat: 'Core' },
+        { roll: '23/ME/338', name: 'Prerit Singh', cgpa: 7.549, branch: 'ME', company: 'Maruti Suzuki', offer: 'FTE', cat: 'Core' },
+        { roll: '23/ME/337', name: 'Parth Khatri', cgpa: 6.909, branch: 'ME', company: 'Maruti Suzuki', offer: 'FTE', cat: 'Core' },
+        { roll: '23/ME/211', name: 'Rajeev', cgpa: 8.669, branch: 'ME', company: 'Maruti Suzuki', offer: 'FTE', cat: 'Core' },
+        { roll: '23/ME/125', name: 'Harsh Chauhan', cgpa: 8.407, branch: 'ME', company: 'Maruti Suzuki', offer: 'FTE', cat: 'Core' },
+        { roll: '23/ME/200', name: 'Pranav Saini', cgpa: 8.215, branch: 'ME', company: 'Maruti Suzuki', offer: 'FTE', cat: 'Core' },
+        { roll: '23/ME/013', name: 'Abhinav Kumar', cgpa: 7.723, branch: 'ME', company: 'Maruti Suzuki', offer: 'FTE', cat: 'Core' },
+        { roll: '23/ME/326', name: 'Chandramani Singh', cgpa: 7.757, branch: 'ME', company: 'Maruti Suzuki', offer: 'FTE', cat: 'Core' },
       ],
       // Batch size per branch and per CGPA band (from the sheet's Analytics tab).
       branchStrength: {
