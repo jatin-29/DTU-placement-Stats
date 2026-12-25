@@ -112,4 +112,7 @@ test('orderedRecentBatches puts announced companies first, newer rows above them
   const order = (bs) => bs.map((b) => `${b.companyKey}${b.offers.length}`).join(' ');
   assert.equal(order(orderedRecentBatches(offers, ['a', 'c'], 6)), 'e1 d1 a2 c1 b1');
   assert.equal(order(orderedRecentBatches(offers, [], 3)), 'e1 d1 a1');
+  // Two batches of one company that are both on screen become one card.
+  assert.equal(order(orderedRecentBatches([o('a'), o('b'), o('a')], [], 3)), 'a2 b1');
+  assert.equal(order(orderedRecentBatches(offers, [], 6, (k) => k, ['e'])), 'd1 a2 c1 b1 e1');
 });

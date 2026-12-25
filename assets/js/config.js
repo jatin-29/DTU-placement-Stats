@@ -50,6 +50,8 @@ export const CONFIG = {
       // Newest results first, as announced, for "Recently placed" when the
       // sheet's row order is out of date. Selections the sheet adds after
       // these still show above them.
+      // Companies whose latest sheet row is old news, shown at the bottom of "Recently placed".
+      recentDemote: ['Amazon'],
       recentOrder: ['Avaada Energy', 'Park+', 'Innodata India Pvt Ltd', 'PeopleStrong', 'United Airlines', 'Magicpin', 'Genpact', 'GoodSpace.ai', 'Open Network for Digital Commerce (ONDC)', 'Oracle'],
       reported: [
         // Samsung E&A FTE selections, announced 4 Nov 2026.

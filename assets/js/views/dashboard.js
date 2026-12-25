@@ -139,7 +139,7 @@ function rememberVisit(id, keys) {
 const STUDENTS_SHOWN = 8;
 
 function recentSection(m, ctx) {
-  const batches = orderedRecentBatches(m.offers, m.season.recentOrder, Math.max(6, m.season.recentOrder?.length || 0), companyKey);
+  const batches = orderedRecentBatches(m.offers, m.season.recentOrder || [], Math.max(6, m.season.recentOrder?.length || 0), companyKey, m.season.recentDemote || []);
   if (!batches.length) return '';
   const sId = m.season.id;
   const keyOf = (o) => `${o.studentKey}|${o.companyKey}`;
