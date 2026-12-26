@@ -172,6 +172,10 @@ export const CONFIG = {
         { roll: '23/EN/101', name: 'Naman Bishambhu', cgpa: 7.719, branch: 'EN', company: 'Energy Infratech', role: 'GET', offer: '6M + PPO', stipend: 35, ctc: 6, base: 6, cat: 'Core' },
         { roll: '23/EN/051', name: 'Priyam Simalti', cgpa: 7.453, branch: 'EN', company: 'Energy Infratech', role: 'GET', offer: '6M + PPO', stipend: 35, ctc: 6, base: 6, cat: 'Core' },
         { roll: '23/ME/016', name: 'Abhishek', cgpa: 8.228, branch: 'ME', company: 'Energy Infratech', role: 'GET', offer: '6M + PPO', stipend: 35, ctc: 6, base: 6, cat: 'Core' },
+        // Raamtel: M.Tech selections (Rishabh Yadav, Kartik) left out.
+        { roll: '23/EC/030', name: 'Anurag Tiwari', cgpa: 6.823, branch: 'EC', company: 'Raamtel Solution', role: 'Field Application Engineer (FAE)', offer: '6M + FTE', stipend: 43.75, ctc: 6, base: 5.25, cat: 'Core' },
+        { roll: '23/EC/203', name: 'Sonu Kumar', cgpa: 8.008, branch: 'EC', company: 'Raamtel Solution', role: 'Field Application Engineer (FAE)', offer: '6M + FTE', stipend: 43.75, ctc: 6, base: 5.25, cat: 'Core' },
+        { roll: '23/EC/176', name: 'Sahil', cgpa: 8.445, branch: 'EC', company: 'Raamtel Solution', role: 'Field Application Engineer (FAE)', offer: '6M + FTE', stipend: 43.75, ctc: 6, base: 5.25, cat: 'Core' },
       ],
       // Batch size per branch and per CGPA band (from the sheet's Analytics tab).
       branchStrength: {
