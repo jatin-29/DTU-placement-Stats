@@ -242,9 +242,16 @@ export function addReported(offers, reported = []) {
   const have = new Set(offers.map((o) => `${o.studentKey}|${o.companyKey}`));
   // A CGPA left out of the report is taken from the student's other offers.
   const cgpaOf = new Map(offers.filter((o) => o.cgpa !== null).map((o) => [o.studentKey, o.cgpa]));
+  // A report without a roll number is matched by name: the sheet's row for
+  // the same company and branch whose name is, or starts with, the reported one.
+  const plain = (v) => text(v).toLowerCase().replace(/\s+/g, ' ');
+  const sameByName = (r) =>
+    offers.some((o) => o.companyKey === r.companyKey && (!r.branch || o.branch === r.branch) &&
+      (plain(o.name) === plain(r.name) || plain(o.name).startsWith(`${plain(r.name)} `)));
   const extra = reported
     .map(finalizeOffer)
     .filter((o) => !have.has(`${o.studentKey}|${o.companyKey}`))
+    .filter((o) => !o.studentKey.startsWith('name:') || !sameByName(o))
     .map((o) => (o.cgpa === null && cgpaOf.has(o.studentKey) ? { ...o, cgpa: cgpaOf.get(o.studentKey) } : o));
   return extra.length ? [...offers, ...extra] : offers;
 }

@@ -497,6 +497,7 @@ const KNOWN = {
   'Zeratron Technologies': 'zeratrontech.com',
   'Analog Devices': 'analog.com',
   'Vehant Technologies': 'vehant.com',
+  'Galytix Analytics': 'galytix.com',
 };
 
 const DOMAINS = new Map(Object.entries(KNOWN).map(([name, domain]) => [companyKey(name), domain]));

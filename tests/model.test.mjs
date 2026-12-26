@@ -116,3 +116,13 @@ test('orderedRecentBatches puts announced companies first, newer rows above them
   assert.equal(order(orderedRecentBatches([o('a'), o('b'), o('a')], [], 3)), 'a2 b1');
   assert.equal(order(orderedRecentBatches(offers, [], 6, (k) => k, ['e'])), 'd1 a2 c1 b1 e1');
 });
+
+test('addReported matches a report without a roll number by name', async () => {
+  const { addReported, finalizeOffer } = await import('../assets/js/lib/normalize.js');
+  const sheet = [finalizeOffer({ roll: '23/EC/101', name: 'Keshav Kumar', branch: 'EC', company: 'AtkinsRealis', offer: 'FTE' })];
+  const out = addReported(sheet, [
+    { name: 'Keshav', branch: 'EC', company: 'AtkinsRealis', offer: 'FTE' },
+    { name: 'Jai Tanwar', branch: 'CH', company: 'AtkinsRealis', offer: 'FTE' },
+  ]);
+  assert.deepEqual(out.map((o) => o.name), ['Keshav Kumar', 'Jai Tanwar']);
+});
