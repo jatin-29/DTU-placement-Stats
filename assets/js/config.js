@@ -181,6 +181,10 @@ export const CONFIG = {
         { roll: '23/EE/336', name: 'Rishav Verma', cgpa: 8.156, branch: 'EE', company: 'AtkinsRealis', role: 'Graduate Engineer', offer: 'FTE', ctc: 6.65, base: 5.65, cat: 'Core' },
         { roll: '23/EC/107', name: 'Keshav', cgpa: 8.279, branch: 'EC', company: 'AtkinsRealis', role: 'Graduate Engineer', offer: 'FTE', ctc: 6.65, base: 5.65, cat: 'Core' },
         { roll: '23/CH/032', name: 'Jai Tanwar', cgpa: 7.403, branch: 'CH', company: 'AtkinsRealis', role: 'Graduate Engineer', offer: 'FTE', ctc: 6.65, base: 5.65, cat: 'Core' },
+        // Ai+ Smartphone hardware-side roles; CTC from the announcement (not in the sheet's posting).
+        { roll: '23/EC/163', name: 'Rakshit Gupta', cgpa: 5.749, branch: 'EC', company: 'Ai+ Smartphone', role: 'BSP & Device Bring Up', offer: 'FTE', ctc: 8, cat: 'Tech' },
+        { roll: '23/EE/277', name: 'Vaibhav Maurya', cgpa: 6.279, branch: 'EE', company: 'Ai+ Smartphone', role: 'BSP & Device Bring Up', offer: 'FTE', ctc: 8, cat: 'Tech' },
+        { roll: '23/EE/005', name: 'Abhaas Bhargava', cgpa: 7.731, branch: 'EE', company: 'Ai+ Smartphone', role: 'Hardware Engineer', offer: 'FTE', ctc: 8, cat: 'Tech' },
       ],
       // Batch size per branch and per CGPA band (from the sheet's Analytics tab).
       branchStrength: {
