@@ -498,6 +498,10 @@ const KNOWN = {
   'Analog Devices': 'analog.com',
   'Vehant Technologies': 'vehant.com',
   'Galytix Analytics': 'galytix.com',
+  'Hero Realty Pvt. Ltd.': 'herohomes.in',
+  'MEAtec': 'mea-tec.com',
+  'Ozone Group': 'ozonegroup.com',
+  'J&J Global Sourcing': 'jandjsourcing.com',
 };
 
 const DOMAINS = new Map(Object.entries(KNOWN).map(([name, domain]) => [companyKey(name), domain]));
