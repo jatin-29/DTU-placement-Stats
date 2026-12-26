@@ -176,12 +176,11 @@ export const CONFIG = {
         { roll: '23/EC/030', name: 'Anurag Tiwari', cgpa: 6.823, branch: 'EC', company: 'Raamtel Solution', role: 'Field Application Engineer (FAE)', offer: '6M + FTE', stipend: 43.75, ctc: 6, base: 5.25, cat: 'Core' },
         { roll: '23/EC/203', name: 'Sonu Kumar', cgpa: 8.008, branch: 'EC', company: 'Raamtel Solution', role: 'Field Application Engineer (FAE)', offer: '6M + FTE', stipend: 43.75, ctc: 6, base: 5.25, cat: 'Core' },
         { roll: '23/EC/176', name: 'Sahil', cgpa: 8.445, branch: 'EC', company: 'Raamtel Solution', role: 'Field Application Engineer (FAE)', offer: '6M + FTE', stipend: 43.75, ctc: 6, base: 5.25, cat: 'Core' },
-        // AtkinsRealis: announced without roll numbers, so these match the sheet by name;
-        // Kirti Upadhyay (Structural Engineering, M.Tech) left out.
-        { name: 'Keshav Tibriwalla', branch: 'EE', company: 'AtkinsRealis', role: 'Graduate Engineer', offer: 'FTE', ctc: 6.65, base: 5.65, cat: 'Core' },
-        { name: 'Rishav Verma', branch: 'EE', company: 'AtkinsRealis', role: 'Graduate Engineer', offer: 'FTE', ctc: 6.65, base: 5.65, cat: 'Core' },
-        { name: 'Keshav', branch: 'EC', company: 'AtkinsRealis', role: 'Graduate Engineer', offer: 'FTE', ctc: 6.65, base: 5.65, cat: 'Core' },
-        { name: 'Jai Tanwar', branch: 'CH', company: 'AtkinsRealis', role: 'Graduate Engineer', offer: 'FTE', ctc: 6.65, base: 5.65, cat: 'Core' },
+        // AtkinsRealis: rolls looked up on ResultHub; Kirti Upadhyay (Structural Engineering, M.Tech) left out.
+        { roll: '23/EE/319', name: 'Keshav Tibriwalla', cgpa: 8.489, branch: 'EE', company: 'AtkinsRealis', role: 'Graduate Engineer', offer: 'FTE', ctc: 6.65, base: 5.65, cat: 'Core' },
+        { roll: '23/EE/336', name: 'Rishav Verma', cgpa: 8.156, branch: 'EE', company: 'AtkinsRealis', role: 'Graduate Engineer', offer: 'FTE', ctc: 6.65, base: 5.65, cat: 'Core' },
+        { roll: '23/EC/107', name: 'Keshav', cgpa: 8.279, branch: 'EC', company: 'AtkinsRealis', role: 'Graduate Engineer', offer: 'FTE', ctc: 6.65, base: 5.65, cat: 'Core' },
+        { roll: '23/CH/032', name: 'Jai Tanwar', cgpa: 7.403, branch: 'CH', company: 'AtkinsRealis', role: 'Graduate Engineer', offer: 'FTE', ctc: 6.65, base: 5.65, cat: 'Core' },
       ],
       // Batch size per branch and per CGPA band (from the sheet's Analytics tab).
       branchStrength: {
